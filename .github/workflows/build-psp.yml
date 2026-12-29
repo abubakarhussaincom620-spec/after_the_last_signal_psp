@@ -1,0 +1,34 @@
+name: Build PSP EBOOT.PBP
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-psp:
+    runs-on: ubuntu-latest
+    container:
+      image: pspdev/pspdev:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify PSP toolchain
+        run: |
+          psp-gcc --version
+          psp-config --pspsdk-path
+
+      - name: Build EBOOT.PBP
+        run: |
+          make clean
+          make -j$(nproc)
+          mkdir -p dist/PSP/GAME/AfterTheLastSignal
+          cp EBOOT.PBP dist/PSP/GAME/AfterTheLastSignal/EBOOT.PBP
+
+      - name: Upload EBOOT.PBP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AfterTheLastSignal-PSP-EBOOT
+          path: dist/PSP/GAME/AfterTheLastSignal/EBOOT.PBP
+          if-no-files-found: error
