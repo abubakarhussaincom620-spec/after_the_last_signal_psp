@@ -238,7 +238,7 @@ static void draw_apartment(const World *world) {
     /* Window daylight patch projected onto apartment floor (Make-It-Realistic #6) */
     sceGuDisable(GU_LIGHTING);
     sceGuEnable(GU_BLEND);
-    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE, 0, 0);
+    sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIX, 0, 0x00FFFFFF);
     sceGuDepthMask(GU_TRUE);
     draw_quad_unlit(-1.25f, 0.015f, -3.20f,
                      1.25f, 0.015f, -3.20f,
