@@ -214,7 +214,7 @@ int main(void) {
         }
 
         render_begin_frame(&world, &cam);
-        render_scene(&world, &player, elapsed);
+        /* TEMP TEST: scene rendering disabled */
 
         render_begin_2d();
         if (state == STATE_TITLE) {
