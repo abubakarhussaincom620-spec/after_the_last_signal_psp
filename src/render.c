@@ -488,9 +488,9 @@ void render_begin_frame(const World *world, const FollowCamera *cam) {
 }
 
 void render_scene(const World *world, const Player *player, float elapsed_time) {
-    draw_greyhaven_exterior(elapsed_time);
-    draw_apartment(world);
-    draw_ethan(player);
+    (void)world;
+    (void)player;
+    (void)elapsed_time;
 }
 
 void render_begin_2d(void) {
